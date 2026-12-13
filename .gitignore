@@ -1,0 +1,7 @@
+# notas internas, ferramentas e capturas ficam só no computador
+NOTAS.md
+tools/
+previa/
+.taste-skill/
+__pycache__/
+*.pyc
