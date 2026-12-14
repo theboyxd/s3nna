@@ -1,18 +1,15 @@
 // s3nna · entrada dos scripts. Cada parte roda isolada: se uma falhar, o resto da página continua.
-import { initNav } from './glassnav.js';
-import { initLeaks } from './leaks.js';
-import { initBento } from './bento.js';
-import { initPull } from './pull.js';
+import { initNav } from './topnav.js';
+import { initTour } from './tour.js';
+import { initSegments } from './segments.js';
+import { initRoulette } from './roulette.js';
+import { initQuiz } from './quiz.js';
 import { initRobot } from './robot.js';
+import { initChat } from './chat.js';
 import { initSpider } from './spider.js';
-import { initStories } from './stories.js';
+import { initStack } from './stack.js';
+import { initTable3D } from './table3d.js';
 
-// Contatos da s3nna: o dono ainda vai passar. Preencha e os botões do fim da página passam a funcionar.
-const CONTACT = {
-  whatsapp: '',   // ex.: '5551999999999'
-  email: '',      // ex.: 'contato@s3nna.com.br'
-  instagram: '',  // ex.: 's3nna'
-};
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -25,7 +22,7 @@ function initReveal() {
   if (reduced || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
   const count = new Map();
   els.forEach((el) => {
-    const scope = el.closest('.head, .bento, .facts, .steps, .duo, .robot-copy, section') || document.body;
+    const scope = el.closest('.hero-copy, .sec-head, .leaks4, .svc2, .how, .roles, .duo, .robot-copy, .gm-copy, .models, .final, section') || document.body;
     const i = count.get(scope) || 0;
     el.style.setProperty('--d', `${Math.min(i, 6) * 80}ms`);
     count.set(scope, i + 1);
@@ -40,34 +37,31 @@ function initReveal() {
   addEventListener('scroll', () => requestAnimationFrame(sweep), { passive: true });
 }
 
-function initContact() {
-  const href = {
-    whatsapp: CONTACT.whatsapp && `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Olá, s3nna! Quero entender onde o meu negócio está perdendo cliente.')}`,
-    email: CONTACT.email && `mailto:${CONTACT.email}?subject=${encodeURIComponent('Quero falar com a s3nna')}`,
-    instagram: CONTACT.instagram && `https://instagram.com/${CONTACT.instagram.replace(/^@/, '')}`,
-  };
-  let missing = 0;
-  document.querySelectorAll('[data-contact-link]').forEach((a) => {
-    const h = href[a.dataset.contactLink];
-    if (h) {
-      a.href = h;
-      if (!h.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener'; }
-    } else {
-      missing += 1;
-      a.setAttribute('aria-disabled', 'true');
-      a.addEventListener('click', (e) => e.preventDefault());
-    }
-  });
-  const note = document.querySelector('[data-contact-note]');
-  if (note && !missing) note.hidden = true;
+
+// Botão flutuante "Fale com o agente": aparece depois da abertura e some quando a conversa ou o contato estão na tela.
+function initAsk() {
+  const ask = document.querySelector('[data-ask]');
+  if (!ask) return;
+  const watch = ['inicio', 'atendimento-ia', 'diagnostico'].map((id) => document.getElementById(id)).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !watch.length) return;
+  const seen = new Set();
+  ask.classList.add('away');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) seen.add(en.target.id); else seen.delete(en.target.id); });
+    ask.classList.toggle('away', seen.size > 0);
+  }, { threshold: 0.12 });
+  watch.forEach((el) => io.observe(el));
 }
 
 safe('entrada', initReveal);
-safe('contato', initContact);
 safe('navegação', () => initNav());
-safe('vazamentos', () => initLeaks(reduced));
-safe('bento', () => initBento(reduced));
-safe('puxar', () => initPull(reduced));
+safe('tour', () => initTour());
+safe('atalho do agente', initAsk);
+safe('segmentos', initSegments);
+safe('roleta', () => initRoulette(reduced));
+safe('diagnóstico', initQuiz);
 safe('robô', () => initRobot(reduced));
+safe('conversa', () => initChat(reduced));
 safe('aranha', () => initSpider(reduced));
-safe('cartões', () => initStories());
+safe('cases em pilha', () => initStack(reduced));
+safe('prato 3D', () => initTable3D(reduced));

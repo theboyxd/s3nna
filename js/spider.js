@@ -1,36 +1,34 @@
-// Garimpo de leads: uma aranha procedural anda sobre uma página de resultados do Maps (dados de exemplo),
-// acende as palavras onde pisa e, quando pisa numa empresa que passa no filtro, ela entra na lista.
+// Coleta de dados: uma aranha procedural anda sobre "a internet" (trechos de páginas de exemplo), acende as palavras
+// onde pisa e, quando pisa num trecho, o dado dele entra arrumado na planilha ao lado.
 // Referência: "Spider Crawler" (Jainil): página de texto escuro, aranha de traço claro com juntas rosadas,
 // palavras que acendem e blocos de "glitch". Aqui a aranha é desenhada em canvas 2D (sem three.js) para pesar pouco.
-const LISTINGS = [
-  // nome, categoria, nota, avaliações, endereço, telefone, tem site
-  ['Barbearia Navalha de Ouro', 'Barbearia', 4.8, 412, 'Rua das Acácias, 1180', '(51) 90000-0112', false],
-  ['Clínica Sorriso Pleno', 'Dentista', 4.9, 521, 'Rua do Comércio, 77', '(51) 90000-0163', true],
-  ['Pet Shop Amigo Fiel', 'Pet shop', 4.7, 268, 'Av. Central, 2950', '(51) 90000-0147', false],
-  ['Estúdio Pilates Leve', 'Pilates', 4.9, 97, 'Rua dos Ipês, 56', '(51) 90000-0139', false],
-  ['Padaria Nova Aurora', 'Padaria', 4.6, 189, 'Rua XV de Novembro, 340', '(51) 90000-0128', false],
-  ['Hamburgueria Brasa Viva', 'Hamburgueria', 4.7, 634, 'Rua do Porto, 410', '(51) 90000-0151', true],
-  ['Auto Center Zona Sul', 'Oficina mecânica', 4.5, 143, 'Av. das Indústrias, 1201', '(51) 90000-0175', false],
-  ['Ótica Visão Clara', 'Ótica', 4.4, 211, 'Av. Brasil, 1500', '(51) 90000-0194', false],
-  ['Salão Bela Raiz', 'Salão de beleza', 4.8, 302, 'Rua Primavera, 88', '(51) 90000-0186', false],
-  ['Academia Força Total', 'Academia', 4.6, 377, 'Av. Getúlio Vargas, 2200', '(51) 90000-0172', true],
-  ['Floricultura Jardim Secreto', 'Floricultura', 4.9, 158, 'Rua das Hortênsias, 23', '(51) 90000-0108', false],
-  ['Lavanderia Bolha Azul', 'Lavanderia', 4.7, 121, 'Rua Sete de Setembro, 812', '(51) 90000-0115', false],
-  ['Pizzaria Forno de Pedra', 'Pizzaria', 4.5, 488, 'Rua da Paz, 19', '(51) 90000-0137', false],
-  ['Imobiliária Casa Certa', 'Imobiliária', 4.3, 88, 'Av. Paraná, 3100', '(51) 90000-0179', true],
-  ['Doceria Vó Lurdes', 'Doceria', 4.9, 276, 'Rua das Palmeiras, 14', '(51) 90000-0161', false],
-  ['Chaveiro 24 Horas Centro', 'Chaveiro', 4.8, 109, 'Rua Tiradentes, 600', '(51) 90000-0143', false],
-  ['Tattoo Studio Traço Fino', 'Tatuagem', 4.9, 233, 'Rua São João, 905', '(51) 90000-0183', false],
-  ['Vidraçaria Cristal', 'Vidraçaria', 4.6, 134, 'Rua Marechal Deodoro, 260', '(51) 90000-0120', false],
+// Tudo é exemplo: nenhuma empresa, site ou telefone de verdade.
+const PAGES = [
+  // fonte, título, trecho, [dado, valor]
+  ['loja online', 'Café especial 250 g', 'Torra média, notas de chocolate e caramelo.', ['preço', 'R$ 39,90']],
+  ['guia do bairro', 'Padaria nova abre na rua das Flores', 'Funciona todos os dias, inclusive domingo.', ['horário', '6h às 20h']],
+  ['portal de imóveis', 'Apartamento de 2 quartos, 68 m²', 'Perto do metrô, com vaga e sacada.', ['aluguel', 'R$ 2.300']],
+  ['agenda da cidade', 'Feira gastronômica no parque', 'Sábado e domingo, entrada gratuita.', ['data', '14 e 15/03']],
+  ['avaliações', 'Hamburgueria do bairro', 'Clientes elogiam o pão e a entrega rápida.', ['nota', '4,7']],
+  ['loja online', 'Tênis de corrida leve', 'Amortecimento macio, numeração 34 a 44.', ['preço', 'R$ 289,00']],
+  ['notícias', 'Busca por delivery saudável cresce', 'O termo aparece mais nas pesquisas do mês.', ['tendência', 'em alta']],
+  ['fornecedor', 'Caixa kraft para delivery', 'Pacote com 100 unidades, pedido mínimo de 5.', ['preço', 'R$ 74,50']],
+  ['portal de imóveis', 'Sala comercial no centro', '40 m², recepção e dois banheiros.', ['venda', 'R$ 310 mil']],
+  ['concorrente', 'Combo burger com fritas', 'Promoção válida de segunda a quinta.', ['preço', 'R$ 32,00']],
+  ['avaliações', 'Barbearia perto de você', 'Atendimento com hora marcada.', ['nota', '4,9']],
+  ['agenda da cidade', 'Curso de confeitaria à noite', 'Turma nova com vagas abertas.', ['vagas', '20']],
+  ['loja online', 'Ração 15 kg para cães adultos', 'Frete grátis acima de R$ 150.', ['preço', 'R$ 189,90']],
+  ['notícias', 'Shopping novo abre no bairro', '120 lojas e praça de alimentação.', ['abertura', 'abril']],
+  ['guia do bairro', 'Pet shop com banho e tosa', 'Leva e traz o seu pet de casa.', ['horário', '8h às 19h']],
+  ['concorrente', 'Pizza grande de calabresa', 'Entrega grátis no raio de 3 km.', ['preço', 'R$ 54,90']],
 ];
-const qualifies = (l) => l[2] >= 4.5 && l[3] >= 100 && !l[6];
-const nota = (v) => v.toFixed(1).replace('.', ',');
+const qualifies = () => true;
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const words = (text, cls) => `<span class="${cls}">${text.split(' ').map((t) => `<span class="w">${esc(t)}</span>`).join(' ')}</span>`;
 const GLITCH = [
-  { bg: '#22c55e', fg: '#03150a' },
-  { bg: '#2563eb', fg: '#ffffff' },
-  { bg: null, fg: '#fb923c' },
+  { bg: '#5b63e6', fg: '#ffffff' },
+  { bg: '#f5efe8', fg: '#14110e' },
+  { bg: null, fg: '#c7cafa' },
 ];
 
 export function initSpider(reduced) {
@@ -47,16 +45,16 @@ export function initSpider(reduced) {
   const fx = fxC.getContext('2d');
   const gl = glC.getContext('2d');
 
-  page.innerHTML = LISTINGS.map((l, i) => `
+  page.innerHTML = PAGES.map((l, i) => `
     <div class="lst" data-i="${i}">
-      ${words(l[0], 'nm')}
-      ${words(l[1], 'cat')} · ${words(`nota ${nota(l[2])} · ${l[3]} avaliações`, 'rt')}<br>
-      ${words(l[4], 'ad')}<br>
-      ${words(l[5], 'ph')} · ${words(l[6] ? 'tem site' : 'sem site', l[6] ? 'st' : 'st no')}
+      ${words(l[0], 'src')}
+      ${words(l[1], 'nm')}
+      ${words(l[2], 'cat')}<br>
+      ${words(`${l[3][0]}:`, 'dk')} ${words(l[3][1], 'dv')}
     </div>`).join('');
 
   const touch = matchMedia('(hover: none)').matches;
-  if (hint) hint.textContent = touch ? 'Toque na lista para guiar a aranha' : 'Passe o mouse para guiar a aranha';
+  if (hint) hint.textContent = touch ? 'Toque na página para guiar a aranha' : 'Passe o mouse para guiar a aranha';
 
   // ---------- medidas
   let W = 0, H = 0, dpr = 1, s = 1;
@@ -131,32 +129,32 @@ export function initSpider(reduced) {
     w.timer = setTimeout(() => w.el.classList.remove('lit'), 900);
     effects.push({ k: 'box', x: w.x - 2, y: w.y - 1, w: w.w + 4, h: w.h + 2, t0: now, life: 700 });
     if (Math.random() < 0.16) effects.push({ k: 'glitch', word: w, c: GLITCH[(Math.random() * GLITCH.length) | 0], t0: now, life: 640 });
-    const L = LISTINGS[w.li];
+    const L = PAGES[w.li];
     if (qualifies(L) && !captured.has(w.li)) capture(w.li, now);
   }
   function capture(i, now) {
     captured.add(i);
     const b = blocks.find((k) => k.i === i);
     if (b) effects.push({ k: 'cap', x: b.x - 6, y: b.y - 5, w: b.w + 12, h: b.h + 8, t0: now, life: 1700 });
-    const L = LISTINGS[i];
+    const L = PAGES[i];
     const row = document.createElement('li');
     row.className = 'lead-row new';
-    row.innerHTML = `<b>${esc(L[0])}</b><span>nota ${nota(L[2])} · ${L[3]} avaliações · sem site</span><em>${esc(L[5])}</em>`;
+    row.innerHTML = `<b>${esc(L[3][1])}</b><span>${esc(L[3][0])} · ${esc(L[0])}</span>`;
     list.prepend(row);
     while (list.children.length > 8) list.lastElementChild.remove();
-    count.textContent = `${captured.size} ${captured.size === 1 ? 'achado' : 'achados'}`;
-    const total = blocks.filter((k) => qualifies(LISTINGS[k.i])).length;
+    count.textContent = `${captured.size} ${captured.size === 1 ? 'dado' : 'dados'}`;
+    const total = blocks.filter((k) => qualifies(PAGES[k.i])).length;
     if (captured.size >= total) resetAt = now + 7000;
   }
   function resetLeads() {
     captured.clear();
     list.textContent = '';
-    count.textContent = '0 achados';
+    count.textContent = '0 dados';
     resetAt = 0;
   }
 
   function pickWaypoint() {
-    const open = blocks.filter((k) => qualifies(LISTINGS[k.i]) && !captured.has(k.i));
+    const open = blocks.filter((k) => qualifies(PAGES[k.i]) && !captured.has(k.i));
     const pool = open.length && Math.random() < 0.8 ? open : blocks;
     const b = pool[(Math.random() * pool.length) | 0];
     if (!b) return;
@@ -194,17 +192,17 @@ export function initSpider(reduced) {
       const k2 = { x: h.x + Math.cos(th - al) * a, y: h.y + Math.sin(th - al) * a };
       const k = Math.hypot(k1.x - S.x, k1.y - S.y) > Math.hypot(k2.x - S.x, k2.y - S.y) ? k1 : k2;
       const fx2 = h.x + Math.cos(th) * reach, fy2 = h.y + Math.sin(th) * reach;
-      gl.strokeStyle = lift ? 'rgba(255,255,255,.98)' : 'rgba(226,233,247,.88)';
+      gl.strokeStyle = lift ? 'rgba(255,255,255,.98)' : 'rgba(232,234,250,.88)';
       gl.lineCap = 'round';
       gl.lineWidth = 1.7 * s;
       gl.beginPath(); gl.moveTo(h.x, h.y); gl.lineTo(k.x, k.y); gl.stroke();
       gl.lineWidth = 1.2 * s;
       gl.beginPath(); gl.moveTo(k.x, k.y); gl.lineTo(fx2, fy2); gl.stroke();
       gl.save();
-      gl.shadowColor = '#ff4d8d'; gl.shadowBlur = 8;
-      gl.fillStyle = '#ff5b96';
+      gl.shadowColor = '#5b63e6'; gl.shadowBlur = 8;
+      gl.fillStyle = '#8b91f3';
       gl.beginPath(); gl.arc(k.x, k.y, 2.5 * s, 0, Math.PI * 2); gl.fill();
-      gl.fillStyle = '#ff8fb5';
+      gl.fillStyle = '#c7cafa';
       gl.beginPath(); gl.arc(fx2, fy2, (1.7 + lift * 1.3) * s, 0, Math.PI * 2); gl.fill();
       gl.restore();
     }
@@ -212,11 +210,11 @@ export function initSpider(reduced) {
     gl.save();
     gl.translate(S.x - d.x * 21 * s, S.y - d.y * 21 * s);
     gl.rotate(S.a);
-    gl.fillStyle = '#0a0d15';
-    gl.strokeStyle = 'rgba(232,238,250,.92)';
+    gl.fillStyle = '#0c0c12';
+    gl.strokeStyle = 'rgba(236,238,252,.92)';
     gl.lineWidth = 1.3;
     gl.beginPath(); gl.ellipse(0, 0, 17 * s, 12 * s, 0, 0, Math.PI * 2); gl.fill(); gl.stroke();
-    gl.strokeStyle = 'rgba(232,238,250,.35)';
+    gl.strokeStyle = 'rgba(236,238,252,.35)';
     gl.lineWidth = 1;
     for (let i = -1; i <= 1; i++) { gl.beginPath(); gl.moveTo(-9 * s, i * 5 * s); gl.quadraticCurveTo(0, i * 5 * s - 4 * s, 9 * s, i * 5 * s); gl.stroke(); }
     gl.restore();
@@ -224,14 +222,14 @@ export function initSpider(reduced) {
     gl.save();
     gl.translate(S.x, S.y);
     gl.rotate(S.a);
-    gl.fillStyle = '#0a0d15';
-    gl.strokeStyle = 'rgba(232,238,250,.95)';
+    gl.fillStyle = '#0c0c12';
+    gl.strokeStyle = 'rgba(236,238,252,.95)';
     gl.lineWidth = 1.3;
     gl.beginPath(); gl.ellipse(0, 0, 10.5 * s, 9 * s, 0, 0, Math.PI * 2); gl.fill(); gl.stroke();
-    gl.strokeStyle = 'rgba(232,238,250,.8)';
+    gl.strokeStyle = 'rgba(236,238,252,.8)';
     gl.beginPath(); gl.moveTo(9 * s, -3 * s); gl.lineTo(15 * s, -5 * s); gl.moveTo(9 * s, 3 * s); gl.lineTo(15 * s, 5 * s); gl.stroke();
-    gl.fillStyle = '#ff5b96';
-    gl.shadowColor = '#ff4d8d'; gl.shadowBlur = 6;
+    gl.fillStyle = '#8b91f3';
+    gl.shadowColor = '#5b63e6'; gl.shadowBlur = 6;
     gl.beginPath(); gl.arc(6 * s, -2.6 * s, 1.5 * s, 0, Math.PI * 2); gl.arc(6 * s, 2.6 * s, 1.5 * s, 0, Math.PI * 2); gl.fill();
     gl.restore();
     void now;
@@ -245,7 +243,7 @@ export function initSpider(reduced) {
       if (t >= 1) { effects.splice(i, 1); continue; }
       const al = 1 - t;
       if (e.k === 'box') {
-        fx.strokeStyle = `rgba(103,196,240,${0.85 * al})`;
+        fx.strokeStyle = `rgba(140,146,245,${0.85 * al})`;
         fx.lineWidth = 1;
         fx.strokeRect(e.x + 0.5, e.y + 0.5, e.w, e.h);
       } else if (e.k === 'glitch') {
@@ -262,7 +260,7 @@ export function initSpider(reduced) {
         fx.fillText(w.text, bx + 4 + jit * 0.5, by + bh / 2 + 0.5);
         fx.globalAlpha = 1;
       } else if (e.k === 'cap') {
-        const c = `rgba(103,232,249,${al})`;
+        const c = `rgba(163,168,247,${al})`;
         fx.strokeStyle = c;
         fx.lineWidth = 1.5;
         const L = 10;
@@ -273,14 +271,14 @@ export function initSpider(reduced) {
         fx.moveTo(x, y + h - L); fx.lineTo(x, y + h); fx.lineTo(x + L, y + h);
         fx.moveTo(x + w - L, y + h); fx.lineTo(x + w, y + h); fx.lineTo(x + w, y + h - L);
         fx.stroke();
-        fx.fillStyle = `rgba(103,232,249,${0.07 * al})`;
+        fx.fillStyle = `rgba(163,168,247,${0.07 * al})`;
         fx.fillRect(x, y, w, h);
         fx.font = '500 10.5px "JetBrains Mono", monospace';
-        const label = '+ lead capturado';
+        const label = '+ dado coletado';
         const tw = fx.measureText(label).width + 12;
-        fx.fillStyle = `rgba(103,232,249,${al})`;
+        fx.fillStyle = `rgba(163,168,247,${al})`;
         fx.fillRect(x + w - tw, y - 17, tw, 16);
-        fx.fillStyle = `rgba(4,18,24,${al})`;
+        fx.fillStyle = `rgba(10,10,20,${al})`;
         fx.textBaseline = 'middle';
         fx.fillText(label, x + w - tw + 6, y - 8.5);
       }
@@ -371,12 +369,12 @@ export function initSpider(reduced) {
     measure();
     S.x = W * 0.5; S.y = H * 0.55; S.a = -2.4;
     cursor.x = W * 0.45; cursor.y = H * 0.4;
-    // a primeira parada é uma empresa que passa no filtro, para a lista começar a encher logo
-    const first = blocks.find((k) => qualifies(LISTINGS[k.i]));
+    // a primeira parada é um trecho com dado, para a planilha começar a encher logo
+    const first = blocks.find((k) => qualifies(PAGES[k.i]));
     if (first) { way.x = first.x + first.w * 0.45; way.y = first.y + first.h * 0.5; way.picked = true; way.dwellUntil = 0; }
     placeAll();
     list.textContent = '';
-    count.textContent = '0 achados';
+    count.textContent = '0 dados';
   }
   const ready = document.fonts ? document.fonts.ready : Promise.resolve();
   ready.then(() => {
@@ -384,7 +382,7 @@ export function initSpider(reduced) {
     if (reduced) {
       cursorEl.style.display = 'none';
       if (hint) hint.style.display = 'none';
-      const qs = blocks.filter((b) => qualifies(LISTINGS[b.i])).slice(0, 3);
+      const qs = blocks.filter((b) => qualifies(PAGES[b.i])).slice(0, 3);
       qs.forEach((b) => capture(b.i, 0));
       effects.length = 0;
       S.x = W * 0.5; S.y = H * 0.5; placeAll();
