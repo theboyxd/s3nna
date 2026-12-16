@@ -25,6 +25,8 @@
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.1 12.1a1 1 0 0 1-1 .9H7.1a1 1 0 0 1-1-.9z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="m9.5 13.5 1.8 1.8 3.4-3.6"/></symbol>
   <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11.5" rx="3.5"/><path d="M12 8V4.6"/><circle cx="12" cy="3.6" r="1"/><path d="M9 13.4v.6M15 13.4v.6"/><path d="M2 12.5v3M22 12.5v3"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9.5h12V10"/><path d="M10 19.5v-5h4v5"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></symbol>
   <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
   <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -68,6 +70,7 @@
 
 <!-- Topo: faixa de novidade + barra com a cápsula de vidro -->
 <header class="top">
+  <span class="read" aria-hidden="true"></span>
   <nav class="tn" aria-label="Navegação do site">
     <a class="tn-brand" href="#inicio" aria-label="S3nna Hub, voltar ao início"><img class="tn-logo" src="img/marca/s3nna-logo-off-white.webp" alt="S3NNA" width="417" height="132"></a>
     <div class="tn-links gn-material">
@@ -90,6 +93,7 @@
     <a href="#modelos">Modelos</a>
     <a class="tn-sheet-demo" href="https://star-net.pro/m/demo/" target="_blank" rel="noopener">Abrir o cardápio 3D<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="tn-sheet-demo" href="https://dadsburguer.site/" target="_blank" rel="noopener">Abrir o app de delivery<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="tn-sheet-demo" href="#cases" data-open-apps>Ver todos os apps no ar<svg aria-hidden="true"><use href="#i-apps"/></svg></a>
     <a class="tn-sheet-cta" href="#diagnostico">Fazer diagnóstico rápido</a>
   </div>
 </header>
@@ -100,7 +104,8 @@
   <section class="hero" id="inicio" data-nav="inicio" aria-labelledby="hero-title">
     <div class="hero-art">
 <!--ISO:START-->
-<svg class="iso" viewBox="0 0 1160 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa da S3nna Hub: posicionamento, gamificação e afiliados e creators, da frente de estratégia, entram num plano só; o plano vira web express, agentes de IA 24/7 e sistemas sob medida, da frente de software, que levam ao caixa.">
+<svg class="iso" viewBox="0 0 1160 640" preserveAspectRatio="xMidYMid meet">
+<g class="iso-map" role="img" aria-label="Mapa da S3nna Hub: posicionamento, gamificação e afiliados e creators, da frente de estratégia, entram num plano só; o plano vira web express, agentes de IA 24/7 e sistemas sob medida, da frente de software, que levam ao caixa.">
 <defs>
   <linearGradient id="iso-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18181f"/><stop offset="1" stop-color="#0b0b0e"/></linearGradient>
   <linearGradient id="iso-side-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23244a"/><stop offset="1" stop-color="#0b0b0e"/></linearGradient>
@@ -110,6 +115,9 @@
   <mask id="iso-mask"><rect width="1160" height="640" fill="url(#iso-fade)"/></mask>
   <linearGradient id="iso-core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f95f5"/><stop offset="1" stop-color="#4b53d8"/></linearGradient>
   <filter id="iso-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  <linearGradient id="iso-apps-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dbfb"/><stop offset=".45" stop-color="#8f95f5"/><stop offset="1" stop-color="#5b63e6"/></linearGradient>
+  <linearGradient id="iso-apps-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b63e6"/><stop offset="1" stop-color="#2b2f8f"/></linearGradient>
+  <linearGradient id="iso-apps-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4048c4"/><stop offset="1" stop-color="#1d2068"/></linearGradient>
 </defs>
 <g class="iso-floor" mask="url(#iso-mask)">
 <polygon points="380.0,273.0 790.0,510.0 790.0,528.0 380.0,291.0" fill="url(#iso-side-l)"/>
@@ -244,6 +252,21 @@
 <circle cx="840" cy="149" r="1" style="--tw:4.0s;--td:0.8s"/>
 <circle cx="1068" cy="115" r="0.8" style="--tw:4.8s;--td:1.2s"/>
 </g>
+</g>
+<a class="iso-apps" href="#cases" data-open-apps aria-label="Abrir os apps no ar: cardápio 3D, delivery, painel e mais">
+<ellipse class="apps-pulse" cx="1050.3" cy="207.8" rx="50" ry="29"/>
+<ellipse class="apps-pulse is-late" cx="1050.3" cy="207.8" rx="50" ry="29"/>
+<g class="apps-float"><g class="apps-btn">
+<polygon class="apps-side-l" points="1013.4,187.8 1050.3,209.2 1050.3,229.2 1013.4,207.8"/>
+<polygon class="apps-side-r" points="1087.2,187.8 1050.3,209.2 1050.3,229.2 1087.2,207.8"/>
+<polygon class="apps-top" points="1050.3,166.5 1087.2,187.8 1050.3,209.2 1013.4,187.8"/>
+<polygon class="apps-glyph" points="1050.3,173.7 1060.7,179.7 1050.3,185.7 1040.0,179.7"/>
+<polygon class="apps-glyph" points="1036.3,181.9 1046.7,187.8 1036.3,193.8 1026.0,187.8"/>
+<polygon class="apps-glyph" points="1064.4,181.9 1074.7,187.8 1064.4,193.8 1054.0,187.8"/>
+<polygon class="apps-glyph" points="1050.3,190.0 1060.7,195.9 1050.3,201.9 1040.0,195.9"/>
+</g></g>
+<g class="apps-lbl"><rect x="983.4" y="119.8" width="133.8" height="28" rx="14"/><text x="1050.3" y="138.3" text-anchor="middle">ABRIR OS APPS</text></g>
+</a>
 </svg>
 <!--ISO:END-->
     </div>
@@ -474,7 +497,6 @@
   <!-- 6. Frente 02: agentes de IA 24/7 (robô 3D + conversa ao vivo) -->
   <section class="sec sec-robot" id="atendimento-ia" data-nav="frentes" aria-labelledby="ia-title">
     <div class="robot-card" data-robot>
-      <div class="spot" aria-hidden="true"></div>
       <div class="robot-copy">
         <span class="chip" data-in>Frente 02 · agentes de IA 24/7</span>
         <h2 class="h2 grad" id="ia-title" data-in><span>Um agente de IA</span><span>no seu atendimento</span></h2>
@@ -513,13 +535,13 @@
   </section>
 
 
-  <!-- 7. Gamificação que dá para testar (prova útil: o visitante gira a roleta) -->
+  <!-- 7. Gamificação que dá para jogar: roleta, raspadinha e cashback (prova útil: o visitante joga como o cliente jogaria) -->
   <section class="sec" id="gamificacao" data-nav="frentes" aria-labelledby="gm-title">
     <div class="gm">
       <div class="gm-copy">
         <span class="chip" data-in>Frente 01 · gamificação digital e física</span>
-        <h2 class="h2" id="gm-title" data-in><span>Gamificação</span><span class="warm">que dá para testar</span></h2>
-        <p class="lead" data-in>Gire a roleta do jeito que o seu cliente giraria antes de comprar. É assim que um benefício vira pedido e o cliente volta.</p>
+        <h2 class="h2" id="gm-title" data-in><span>Gamificação</span><span class="warm">que dá para jogar</span></h2>
+        <p class="lead" data-in>Jogue do jeito que o seu cliente jogaria: gire a roleta, raspe o cupom e junte cashback. É assim que um benefício vira pedido e o cliente volta.</p>
         <ul class="gm-mech" data-in>
           <li><svg aria-hidden="true"><use href="#i-rotate"/></svg><b>Roleta pré-venda</b><span>no anúncio, no site ou no cardápio</span></li>
           <li><svg aria-hidden="true"><use href="#i-qr"/></svg><b>QR Code premiado</b><span>no balcão, na sacola ou na entrega</span></li>
@@ -530,20 +552,82 @@
           <p class="role is-a"><b>Frente 01 · estratégia</b>Desenha a mecânica, o prêmio e a regra que protege a margem.</p>
           <p class="role is-s"><b>Frente 02 · software</b>Coloca a roleta, o QR e o cashback no seu site, app ou balcão.</p>
         </div>
+        <a class="gm-journey" href="#gamificacao" data-open-journey data-in>
+          <svg aria-hidden="true"><use href="#i-star"/></svg>
+          <span><b>Esta página também é um jogo.</b> Cada parte que você explora vale pontos, sobe o seu nível e dá um giro extra na roleta.</span>
+          <em>Ver missões</em>
+        </a>
       </div>
-      <div class="gm-play" data-in>
-        <div class="wheel" data-wheel>
-          <svg class="wheel-svg" viewBox="-160 -160 320 320" role="img" aria-label="Roleta com 8 benefícios de exemplo: 10% no 1º pedido, Frete grátis, Cashback de 5%, Brinde no balcão, 2 por 1 na terça, Pontos em dobro, Sobremesa grátis, Indique e ganhe.">
-            <circle class="w-ring" r="156"/>
-            <g class="wheel-rot" data-wheel-rot><path class="w-a" d="M0 0 L0.00 -150.00 A150 150 0 0 1 106.07 -106.07 Z"/><text class="w-t" transform="rotate(-67.5) translate(94 0)" text-anchor="middle" dominant-baseline="middle">10% no 1º pedido</text><path class="w-b" d="M0 0 L106.07 -106.07 A150 150 0 0 1 150.00 0.00 Z"/><text class="w-t" transform="rotate(-22.5) translate(94 0)" text-anchor="middle" dominant-baseline="middle">Frete grátis</text><path class="w-a" d="M0 0 L150.00 0.00 A150 150 0 0 1 106.07 106.07 Z"/><text class="w-t" transform="rotate(22.5) translate(94 0)" text-anchor="middle" dominant-baseline="middle">Cashback de 5%</text><path class="w-b" d="M0 0 L106.07 106.07 A150 150 0 0 1 0.00 150.00 Z"/><text class="w-t" transform="rotate(67.5) translate(94 0)" text-anchor="middle" dominant-baseline="middle">Brinde no balcão</text><path class="w-a" d="M0 0 L0.00 150.00 A150 150 0 0 1 -106.07 106.07 Z"/><text class="w-t" transform="rotate(112.5) translate(94 0)" text-anchor="middle" dominant-baseline="middle">2 por 1 na terça</text><path class="w-b" d="M0 0 L-106.07 106.07 A150 150 0 0 1 -150.00 0.00 Z"/><text class="w-t" transform="rotate(157.5) translate(94 0)" text-anchor="middle" dominant-baseline="middle">Pontos em dobro</text><path class="w-a" d="M0 0 L-150.00 0.00 A150 150 0 0 1 -106.07 -106.07 Z"/><text class="w-t" transform="rotate(202.5) translate(94 0)" text-anchor="middle" dominant-baseline="middle">Sobremesa grátis</text><path class="w-b" d="M0 0 L-106.07 -106.07 A150 150 0 0 1 -0.00 -150.00 Z"/><text class="w-t" transform="rotate(247.5) translate(94 0)" text-anchor="middle" dominant-baseline="middle">Indique e ganhe</text></g>
-            <circle class="w-hub" r="44"/>
-          </svg>
-          <span class="wheel-pin" aria-hidden="true"></span>
-          <button type="button" class="wheel-btn" data-spin>Girar</button>
+      <div class="gm-play arcade" data-arcade data-in>
+        <div class="arc-tabs" role="tablist" aria-label="Jogos de exemplo">
+          <button type="button" role="tab" id="arc-t0" aria-controls="arc-p0" aria-selected="true" data-m-done="roleta"><svg aria-hidden="true"><use href="#i-rotate"/></svg>Roleta</button>
+          <button type="button" role="tab" id="arc-t1" aria-controls="arc-p1" aria-selected="false" tabindex="-1" data-m-done="raspadinha"><svg aria-hidden="true"><use href="#i-qr"/></svg>Raspadinha</button>
+          <button type="button" role="tab" id="arc-t2" aria-controls="arc-p2" aria-selected="false" tabindex="-1" data-m-done="cashback"><svg aria-hidden="true"><use href="#i-coins"/></svg>Cashback</button>
         </div>
-        <p class="wheel-out" data-wheel-out aria-live="polite">Toque em <b>Girar</b> e veja um benefício sendo desbloqueado.</p>
-        <a class="btn btn-dark wheel-cta" href="#diagnostico" data-wheel-cta hidden>Quero isso no meu negócio<svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-        <p class="note">Demonstração: os prêmios são exemplos, nenhum é real.</p>
+
+        <div class="arc-panel" role="tabpanel" id="arc-p0" aria-labelledby="arc-t0">
+          <div class="wheel" data-wheel>
+<!--WHEEL:START-->
+<svg class="wheel-svg" viewBox="-172 -172 344 344" role="img" aria-label="Roleta com 8 benefícios de exemplo: 10% no 1º pedido, Frete grátis, Cashback de 5%, Brinde no balcão, 2 por 1 na terça, Pontos em dobro, Sobremesa grátis, Indique e ganhe.">
+<defs><linearGradient id="w-rim-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2d5c"/><stop offset="1" stop-color="#111122"/></linearGradient><radialGradient id="w-shade-g" r="50%"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient><radialGradient id="w-gloss-g" cx="32%" cy="20%" r="62%"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<circle class="w-rim" r="170" fill="url(#w-rim-g)"/>
+<g class="w-leds"><circle class="w-led" cx="0.00" cy="-160.50" r="3.9" style="--i:0"/><circle class="w-led" cx="41.54" cy="-155.03" r="3.9" style="--i:1"/><circle class="w-led" cx="80.25" cy="-139.00" r="3.9" style="--i:2"/><circle class="w-led" cx="113.49" cy="-113.49" r="3.9" style="--i:3"/><circle class="w-led" cx="139.00" cy="-80.25" r="3.9" style="--i:4"/><circle class="w-led" cx="155.03" cy="-41.54" r="3.9" style="--i:5"/><circle class="w-led" cx="160.50" cy="0.00" r="3.9" style="--i:6"/><circle class="w-led" cx="155.03" cy="41.54" r="3.9" style="--i:7"/><circle class="w-led" cx="139.00" cy="80.25" r="3.9" style="--i:8"/><circle class="w-led" cx="113.49" cy="113.49" r="3.9" style="--i:9"/><circle class="w-led" cx="80.25" cy="139.00" r="3.9" style="--i:10"/><circle class="w-led" cx="41.54" cy="155.03" r="3.9" style="--i:11"/><circle class="w-led" cx="0.00" cy="160.50" r="3.9" style="--i:12"/><circle class="w-led" cx="-41.54" cy="155.03" r="3.9" style="--i:13"/><circle class="w-led" cx="-80.25" cy="139.00" r="3.9" style="--i:14"/><circle class="w-led" cx="-113.49" cy="113.49" r="3.9" style="--i:15"/><circle class="w-led" cx="-139.00" cy="80.25" r="3.9" style="--i:16"/><circle class="w-led" cx="-155.03" cy="41.54" r="3.9" style="--i:17"/><circle class="w-led" cx="-160.50" cy="0.00" r="3.9" style="--i:18"/><circle class="w-led" cx="-155.03" cy="-41.54" r="3.9" style="--i:19"/><circle class="w-led" cx="-139.00" cy="-80.25" r="3.9" style="--i:20"/><circle class="w-led" cx="-113.49" cy="-113.49" r="3.9" style="--i:21"/><circle class="w-led" cx="-80.25" cy="-139.00" r="3.9" style="--i:22"/><circle class="w-led" cx="-41.54" cy="-155.03" r="3.9" style="--i:23"/></g>
+<circle class="w-rim-in" r="151.5"/>
+<g class="wheel-rot" data-wheel-rot><path class="w-slice w-a" d="M0 0 L0.00 -150.00 A150 150 0 0 1 106.07 -106.07 Z"/><text class="w-t" transform="rotate(-67.5) translate(97 0)" text-anchor="middle" dominant-baseline="middle">10% no 1º pedido</text><path class="w-slice w-b" d="M0 0 L106.07 -106.07 A150 150 0 0 1 150.00 0.00 Z"/><text class="w-t" transform="rotate(-22.5) translate(97 0)" text-anchor="middle" dominant-baseline="middle">Frete grátis</text><path class="w-slice w-a" d="M0 0 L150.00 0.00 A150 150 0 0 1 106.07 106.07 Z"/><text class="w-t" transform="rotate(22.5) translate(97 0)" text-anchor="middle" dominant-baseline="middle">Cashback de 5%</text><path class="w-slice w-b" d="M0 0 L106.07 106.07 A150 150 0 0 1 0.00 150.00 Z"/><text class="w-t" transform="rotate(67.5) translate(97 0)" text-anchor="middle" dominant-baseline="middle">Brinde no balcão</text><path class="w-slice w-a" d="M0 0 L0.00 150.00 A150 150 0 0 1 -106.07 106.07 Z"/><text class="w-t" transform="rotate(112.5) translate(97 0)" text-anchor="middle" dominant-baseline="middle">2 por 1 na terça</text><path class="w-slice w-b" d="M0 0 L-106.07 106.07 A150 150 0 0 1 -150.00 0.00 Z"/><text class="w-t" transform="rotate(157.5) translate(97 0)" text-anchor="middle" dominant-baseline="middle">Pontos em dobro</text><path class="w-slice w-a" d="M0 0 L-150.00 0.00 A150 150 0 0 1 -106.07 -106.07 Z"/><text class="w-t" transform="rotate(202.5) translate(97 0)" text-anchor="middle" dominant-baseline="middle">Sobremesa grátis</text><path class="w-slice w-b" d="M0 0 L-106.07 -106.07 A150 150 0 0 1 -0.00 -150.00 Z"/><text class="w-t" transform="rotate(247.5) translate(97 0)" text-anchor="middle" dominant-baseline="middle">Indique e ganhe</text></g>
+<circle r="150" fill="url(#w-shade-g)" pointer-events="none"/><circle r="150" fill="url(#w-gloss-g)" pointer-events="none"/>
+<circle class="w-hub" r="44"/>
+</svg>
+<!--WHEEL:END-->
+            <svg class="wheel-pin" data-pin viewBox="0 0 40 52" aria-hidden="true"><path d="M20 50 4.6 20.5A16 16 0 1 1 35.4 20.5Z"/><circle cx="20" cy="16" r="6.5"/></svg>
+            <button type="button" class="wheel-btn" data-spin><img src="img/marca/s3nna-monograma-branco.webp" alt="" width="52" height="45"><span>Girar</span></button>
+          </div>
+          <p class="wheel-out" data-wheel-out aria-live="polite">Toque em <b>Girar</b> ou puxe a roda com o dedo.</p>
+          <p class="wheel-spins">Você tem <b data-spins>3 giros</b>. Cada missão cumprida na página vale mais um. <a href="#gamificacao" data-open-journey>Ver missões</a></p>
+          <div class="ticket" data-ticket hidden>
+            <small class="ticket-k">Benefício desbloqueado</small>
+            <b class="ticket-prize" data-ticket-prize></b>
+            <span class="ticket-code"><small>Código de exemplo</small><code data-ticket-code></code></span>
+            <p class="ticket-use" data-ticket-use></p>
+            <a class="btn btn-dark" href="#diagnostico">Quero isso no meu negócio<svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </div>
+
+        <div class="arc-panel" role="tabpanel" id="arc-p1" aria-labelledby="arc-t1">
+          <div class="sx" data-scratch>
+            <div class="sx-card">
+              <div class="sx-prize">
+                <small>Você ganhou</small>
+                <b data-sx-prize>15% na próxima compra</b>
+                <span class="sx-code"><small>Código de exemplo</small><code data-sx-code>S3-15NAPROX</code></span>
+              </div>
+              <canvas aria-hidden="true"></canvas>
+            </div>
+            <p class="sx-out" data-sx-out aria-live="polite">Raspe com o dedo ou o mouse. É o que o cliente vê quando lê o QR Code da sacola ou do balcão.</p>
+            <div class="sx-actions">
+              <button type="button" class="btn btn-dark" data-sx-reveal>Revelar sem raspar</button>
+              <button type="button" class="btn btn-dark" data-sx-again hidden>Nova raspadinha<svg aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="arc-panel" role="tabpanel" id="arc-p2" aria-labelledby="arc-t2">
+          <div class="cb" data-cashback>
+            <div class="cb-top">
+              <p class="cb-k">Saldo de cashback<b data-cb-bal>R$ 0,00</b></p>
+              <p class="cb-rate"><b>5%</b> de volta em cada compra</p>
+            </div>
+            <div class="cb-card">
+              <ol class="cb-stamps" data-cb-stamps aria-label="Cartão fidelidade: 5 compras">
+                <li><span>R$ 3</span></li><li><span>R$ 3</span></li><li><span>R$ 3</span></li><li><span>R$ 3</span></li><li><span>R$ 3</span></li>
+              </ol>
+              <span class="cb-gift" data-cb-gift><svg aria-hidden="true"><use href="#i-gift"/></svg></span>
+            </div>
+            <p class="cb-out" data-cb-out aria-live="polite">Cada compra de R$ 60 devolve R$ 3,00. Com R$ 15,00 de saldo, o cliente ganha desconto na próxima compra.</p>
+            <button type="button" class="btn btn-primary" data-cb-buy><svg aria-hidden="true"><use href="#i-cart"/></svg>Simular compra de R$ 60</button>
+          </div>
+        </div>
+
+        <p class="note">Demonstração: prêmios, códigos e valores são exemplos, nenhum é real.</p>
       </div>
     </div>
   </section>
@@ -629,7 +713,7 @@
             </div>
             <div class="sc-chips">
               <p class="sc-chip"><small>Comissão por pedido</small><b>23% <em>→</em> 2%</b></p>
-              <p class="sc-chip"><small>600 pedidos de R$ 85 por mês</small><b>+ R$ 10.710 <em>no mês</em></b></p>
+              <p class="sc-chip"><small>600 pedidos de R$ 85 por mês</small><b>+ R$ <span data-count="10710">10.710</span> <em>no mês</em></b></p>
             </div>
             <div class="sc-text">
               <span class="sc-k">Case 01 · Hamburgueria</span>
@@ -929,7 +1013,78 @@
   </div>
 </footer>
 
+<dialog class="apps" id="apps" data-apps aria-labelledby="apps-title">
+  <div class="apps-in">
+    <div class="apps-head">
+      <div>
+        <p class="apps-k">Funcionando hoje</p>
+        <h2 class="apps-h" id="apps-title">Apps no ar</h2>
+      </div>
+      <button type="button" class="apps-x" data-apps-close aria-label="Fechar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="apps-sub">Abra um por um. Cada app conferido ganha um visto.</p>
+    <div class="apps-prog"><span data-apps-count>0 de 6 conferidos</span><span class="apps-bar" aria-hidden="true"><i data-apps-bar></i></span></div>
+    <ul class="apps-list">
+      <li><a class="app" data-app="cardapio" href="https://star-net.pro/m/demo/" target="_blank" rel="noopener">
+        <span class="app-ico"><svg aria-hidden="true"><use href="#i-cube"/></svg></span>
+        <span class="app-t"><b>Cardápio 3D</b><small>O cliente gira o prato no celular antes de pedir.</small><span class="app-tag">Abre em outra aba<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+        <span class="app-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+        <span class="vh" data-app-st>, não conferido</span>
+      </a></li>
+      <li><a class="app" data-app="delivery" href="https://dadsburguer.site/" target="_blank" rel="noopener">
+        <span class="app-ico"><svg aria-hidden="true"><use href="#i-bag"/></svg></span>
+        <span class="app-t"><b>App de delivery</b><small>Dad's Burger, no ar: o cliente pede direto pelo site.</small><span class="app-tag">Abre em outra aba<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+        <span class="app-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+        <span class="vh" data-app-st>, não conferido</span>
+      </a></li>
+      <li><a class="app" data-app="painel" href="https://star-net.pro/dads-burger-painel/" target="_blank" rel="noopener">
+        <span class="app-ico"><svg aria-hidden="true"><use href="#i-panel"/></svg></span>
+        <span class="app-t"><b>Painel do restaurante</b><small>Pedidos, cozinha e motoboy num lugar só.</small><span class="app-tag">Abre em outra aba<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+        <span class="app-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+        <span class="vh" data-app-st>, não conferido</span>
+      </a></li>
+      <li><a class="app" data-app="imobiliaria" href="https://star-net.pro/imobiliaria/" target="_blank" rel="noopener">
+        <span class="app-ico"><svg aria-hidden="true"><use href="#i-house"/></svg></span>
+        <span class="app-t"><b>Recepcionista de imobiliária</b><small>Atende no WhatsApp 24 horas e mantém os preços em dia.</small><span class="app-tag">Abre em outra aba<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+        <span class="app-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+        <span class="vh" data-app-st>, não conferido</span>
+      </a></li>
+      <li><a class="app" data-app="jogos" href="#gamificacao">
+        <span class="app-ico"><svg aria-hidden="true"><use href="#i-gift"/></svg></span>
+        <span class="app-t"><b>Roleta, raspadinha e cashback</b><small>Jogue aqui como o seu cliente jogaria.</small><span class="app-tag">Nesta página</span></span>
+        <span class="app-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+        <span class="vh" data-app-st>, não conferido</span>
+      </a></li>
+      <li><a class="app" data-app="agente" href="#atendimento-ia">
+        <span class="app-ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+        <span class="app-t"><b>Agente de IA</b><small>Pergunte aqui e veja ele responder na hora.</small><span class="app-tag">Nesta página</span></span>
+        <span class="app-ok" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+        <span class="vh" data-app-st>, não conferido</span>
+      </a></li>
+    </ul>
+    <p class="apps-done" data-apps-done hidden><b>Tudo conferido.</b> Qual deles faz sentido no seu negócio? <a href="#diagnostico" data-apps-go>Fazer o diagnóstico rápido</a></p>
+    <button type="button" class="apps-reset" data-apps-reset>Começar de novo</button>
+  </div>
+</dialog>
+
 <a class="ask" href="#atendimento-ia" data-ask aria-label="Fale com o agente de IA"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>Fale com o agente</span></a>
+
+<aside class="jr" data-journey hidden aria-label="Sua jornada na página">
+  <div class="jr-toasts" data-jr-toasts role="status" aria-live="polite"></div>
+  <div class="jr-panel" id="jr-panel" hidden>
+    <p class="jr-h"><b>Sua jornada</b><span data-jr-count>0 de 11 missões</span></p>
+    <p class="jr-next" data-jr-next></p>
+    <ol class="jr-list" data-jr-list></ol>
+    <p class="jr-foot">Cada missão vale um giro extra na roleta. Os pontos não valem prêmio: é a mesma mecânica que a gente monta para os seus clientes.</p>
+    <button type="button" class="jr-reset" data-jr-reset>Zerar a jornada</button>
+  </div>
+  <button type="button" class="jr-pill" data-jr-toggle aria-expanded="false" aria-controls="jr-panel">
+    <svg class="jr-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="jr-ring-bg" cx="18" cy="18" r="15"/><circle class="jr-ring-fg" data-jr-ring cx="18" cy="18" r="15"/></svg>
+    <span class="jr-star" aria-hidden="true"><svg><use href="#i-star"/></svg></span>
+    <span class="jr-txt"><b><span data-jr-pts>0</span> pts</b><small data-jr-level>Nível Bronze</small></span>
+  </button>
+</aside>
+<canvas class="confetti" data-confetti aria-hidden="true"></canvas>
 
 <script type="module" src="js/main.js"></script>
 </body>

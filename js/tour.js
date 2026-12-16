@@ -1,6 +1,8 @@
 // Como trabalhamos: tour no ritmo da RunPod. O passo que cruza o meio da tela acende, a linha de progresso cresce e o
 // painel ao lado troca de cartão e de papéis (o que a agência faz e o que a software house faz naquele passo).
 // No tablet e no celular o painel some e cada passo mostra os próprios papéis (só CSS).
+import { mission } from './journey.js';
+
 export function initTour() {
   const root = document.querySelector('[data-tour]');
   if (!root) return;
@@ -24,6 +26,7 @@ export function initTour() {
     steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
     cards.forEach((c, k) => c.classList.toggle('is-on', k === i));
     list.style.setProperty('--prog', String((i + 1) / steps.length));
+    if (i === steps.length - 1) mission('processo');
     if (live && liveA && liveS) {
       live.classList.add('swap');
       clearTimeout(swapTimer);

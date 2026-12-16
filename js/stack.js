@@ -2,12 +2,22 @@
 // os três cartões ficam presos no meio da tela; no começo da rolagem a pilha se abre um pouco, depois o cartão de cima
 // sobe e sai e o de baixo vem para a frente, até sobrar o último. Sem JavaScript ou com movimento reduzido, os cartões
 // aparecem um embaixo do outro (só CSS).
+import { mission } from './journey.js';
+
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const smooth = (n) => n * n * (3 - 2 * n);
 
 export function initStack(reduced) {
   const wrap = document.querySelector('[data-stack]');
-  if (!wrap || reduced) return;
+  if (!wrap) return;
+  if (reduced) {
+    const last = wrap.querySelector('.stack')?.lastElementChild;
+    if (last && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { mission('cases'); io.disconnect(); } }, { threshold: 0.4 });
+      io.observe(last);
+    }
+    return;
+  }
   const holder = wrap.querySelector('.stack-sticky');
   const stack = wrap.querySelector('.stack');
   const cards = [...stack.children];
@@ -41,6 +51,7 @@ export function initStack(reduced) {
       top = now;
       cards.forEach((c, i) => c.classList.toggle('is-top', i === now));
       dots.forEach((d, i) => d.classList.toggle('on', i === now));
+      if (now === n - 1) mission('cases');
     }
   }
 

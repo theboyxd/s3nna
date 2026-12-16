@@ -1,6 +1,7 @@
 // Diagnóstico rápido (substitui formulário): 4 perguntas, uma por vez; no fim, o resumo e o botão que abre o
 // WhatsApp comercial com as 4 respostas. Sem número de WhatsApp definido, o botão fica desligado com aviso.
 import { waLink } from './contato.js';
+import { mission, journeySummary, doneCount } from './journey.js';
 
 const LABEL = { segmento: 'Segmento', gargalo: 'Gargalo', formato: 'Formato', volume: 'Volume' };
 
@@ -43,8 +44,10 @@ export function initQuiz() {
       row.append(dt, dd);
       sum.append(row);
     });
+    mission('diagnostico');
     const text = ['Olá, S3nna Hub! Fiz o diagnóstico rápido no site:',
-      ...qs.map((q) => `• ${LABEL[q.dataset.q]}: ${answers[q.dataset.q]}`)].join('\n');
+      ...qs.map((q) => `• ${LABEL[q.dataset.q]}: ${answers[q.dataset.q]}`),
+      ...(doneCount() ? [`• Jornada no site: ${journeySummary()}`] : [])].join('\n');
     const href = waLink(text);
     if (href) {
       wa.href = href; wa.target = '_blank'; wa.rel = 'noopener';

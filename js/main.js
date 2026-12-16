@@ -1,7 +1,11 @@
 // s3nna · entrada dos scripts. Cada parte roda isolada: se uma falhar, o resto da página continua.
 import { initNav } from './topnav.js';
 import { initTour } from './tour.js';
-import { initSegments } from './segments.js';
+import { initSegments, initArcade } from './segments.js';
+import { initJourney } from './journey.js';
+import { initScratch } from './scratch.js';
+import { initCashback } from './cashback.js';
+import { initApps } from './apps.js';
 import { initRoulette } from './roulette.js';
 import { initQuiz } from './quiz.js';
 import { initRobot } from './robot.js';
@@ -38,6 +42,26 @@ function initReveal() {
 }
 
 
+// Números que contam até o valor quando aparecem (o ganho do case 01).
+function initCountUp() {
+  const els = [...document.querySelectorAll('[data-count]')];
+  if (reduced || !els.length || !('IntersectionObserver' in window)) return;
+  const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const el = en.target, to = Number(el.dataset.count), t0 = performance.now(), dur = 1100;
+    if (!to) return;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  els.forEach((el) => io.observe(el));
+}
+
 // Botão flutuante "Fale com o agente": aparece depois da abertura e some quando a conversa ou o contato estão na tela.
 function initAsk() {
   const ask = document.querySelector('[data-ask]');
@@ -53,15 +77,21 @@ function initAsk() {
   watch.forEach((el) => io.observe(el));
 }
 
+safe('jornada', initJourney);
 safe('entrada', initReveal);
 safe('navegação', () => initNav());
 safe('tour', () => initTour());
 safe('atalho do agente', initAsk);
 safe('segmentos', initSegments);
+safe('arcade', initArcade);
 safe('roleta', () => initRoulette(reduced));
+safe('raspadinha', () => initScratch(reduced));
+safe('cashback', () => initCashback(reduced));
+safe('apps no ar', () => initApps(reduced));
 safe('diagnóstico', initQuiz);
 safe('robô', () => initRobot(reduced));
 safe('conversa', () => initChat(reduced));
 safe('aranha', () => initSpider(reduced));
 safe('cases em pilha', () => initStack(reduced));
 safe('prato 3D', () => initTable3D(reduced));
+safe('contagem', initCountUp);

@@ -1,4 +1,4 @@
-// CRM com IA: robô 3D do Spline que acompanha o cursor, com a luz que segue o mouse
+// Agentes de IA: robô 3D do Spline que acompanha o cursor (sem a luz que seguia o mouse: o dono pediu para tirar)
 // (referência: "Spline Scene", serafimcloud; a cena é a mesma do componente).
 const RUNTIME = 'https://unpkg.com/@splinetool/runtime@1.9.56/build/runtime.js';
 const SCENE = 'https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode';
@@ -15,22 +15,7 @@ export function initRobot(reduced) {
   if (!card) return;
   const stage = card.querySelector('[data-robot-stage]');
   const canvas = stage.querySelector('canvas');
-  const spot = card.querySelector('.spot');
   const status = card.querySelector('[data-robot-status]');
-
-  // luz que segue o ponteiro (no original é uma mola do framer-motion; aqui uma interpolação simples)
-  let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-  const step = () => {
-    x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-    spot.style.transform = `translate(${x - 110}px, ${y - 110}px)`;
-    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
-  };
-  card.addEventListener('pointermove', (e) => {
-    const r = card.getBoundingClientRect();
-    tx = e.clientX - r.left; ty = e.clientY - r.top;
-    if (!x && !y) { x = tx; y = ty; }
-    if (!raf && !reduced) raf = requestAnimationFrame(step);
-  });
 
   if (reduced || !hasWebGL() || navigator.connection?.saveData) return;
   let started = false;

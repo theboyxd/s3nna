@@ -21,6 +21,8 @@ export function initNav() {
   let current = '';
   function spy() {
     top.classList.toggle('scrolled', scrollY > 8);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    top.style.setProperty('--read', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : '0');
     const line = innerHeight * 0.35;
     let id = 'inicio';
     for (const s of sections) if (s.getBoundingClientRect().top <= line) id = s.dataset.nav;

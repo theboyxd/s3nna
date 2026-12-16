@@ -28,6 +28,8 @@ const QA = [
       'No fim do dia chega no seu WhatsApp quem falou, o que queria e quem precisa de retorno.'],
   },
 ];
+import { mission } from './journey.js';
+
 const CTA = { label: 'Quero um agente assim', href: '#diagnostico' };
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -97,6 +99,7 @@ export function initChat(reduced) {
     if (busy) return;
     busy = true;
     asked.add(i);
+    mission('agente');
     quick.querySelectorAll('button').forEach((b) => { b.disabled = true; });
     bubble(QA[i].q, 'me');
     if (!reduced) await wait(350);
