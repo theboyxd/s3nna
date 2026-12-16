@@ -844,3 +844,30 @@ main { max-width: var(--wrap); margin: 0 auto; border-left: 1px solid var(--line
 .dg-steps li { display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px 9px 9px; border: 1px solid rgba(199, 202, 250, .2); border-radius: 999px; background: rgba(91, 99, 230, .1); font-size: 14.5px; color: var(--soft); text-align: left; }
 .dg-steps b { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--brand); color: #fff; font-size: 13px; font-weight: 800; }
 @media (max-width: 767px) { .dg-steps { flex-direction: column; align-items: stretch; } .dg-steps li { border-radius: 16px; } }
+
+/* ------------------------------------------------------------------ demonstrações ao vivo (cardápio 3D e app de delivery) */
+.demo { display: grid; gap: 10px; width: 100%; max-width: 620px; }
+.demo-k { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--lavender); }
+.demo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.demo-btn { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px 10px 10px; border: 1px solid rgba(199, 202, 250, .22); border-radius: 18px; background: rgba(22, 23, 42, .78); color: var(--ink); text-decoration: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: transform .18s var(--ease), background-color .3s, border-color .3s; }
+.demo-btn:hover { background: rgba(32, 34, 62, .9); border-color: rgba(199, 202, 250, .45); }
+.demo-btn:active { transform: scale(.98); }
+.demo-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--indigo); color: #fff; }
+.demo-ico svg { width: 22px; height: 22px; }
+.demo-t { display: grid; gap: 2px; min-width: 0; }
+.demo-t b { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.demo-t small { font-size: 13px; color: var(--soft); }
+.demo-go { flex: none; width: 18px; height: 18px; margin-left: auto; color: var(--lavender); transition: transform .3s var(--ease); }
+.demo-btn:hover .demo-go { transform: translate(2px, -2px); }
+.tn-sheet-demo { display: flex !important; align-items: center; justify-content: space-between; color: var(--lavender) !important; }
+.tn-sheet-demo svg { width: 16px; height: 16px; }
+.sc-open { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.sc-open a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(199, 202, 250, .5); text-underline-offset: 4px; }
+.sc-open a:hover { text-decoration-color: var(--ink); }
+.sc-open svg { width: 15px; height: 15px; color: var(--lavender); }
+@media (max-width: 767px) {
+  .demo-btns { grid-template-columns: 1fr; }
+  .demo-btn { min-height: 60px; }
+  .sc-open { gap: 0 16px; }
+  .sc-open a { min-height: 36px; font-size: 14px; }
+}
