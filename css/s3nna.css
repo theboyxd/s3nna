@@ -43,7 +43,7 @@
   --wrap: 1240px;
   --pad: clamp(18px, 4vw, 56px);
   --gutter: 16px;
-  --top-h: 108px;
+  --top-h: 72px;
   color-scheme: dark;
 }
 .is-a { --acc: var(--a); --acc-ink: var(--a-ink); --wash: var(--a-wash); }
@@ -108,12 +108,6 @@ main { max-width: var(--wrap); margin: 0 auto; border-left: 1px solid var(--line
 .top { position: fixed; z-index: 40; left: 0; right: 0; top: 0; pointer-events: none; }
 .top::before { content: ""; position: absolute; inset: 0 0 -28px; background: linear-gradient(#0a0a0a 62%, rgba(10, 10, 10, 0)); opacity: 0; transition: opacity .35s; }
 .top.scrolled::before { opacity: 1; }
-.bar { position: relative; pointer-events: auto; height: 36px; display: flex; align-items: center; justify-content: center; padding: 0 12px; background: #0d0d10; border-bottom: 1px solid var(--line); }
-.bar a { display: inline-flex; align-items: center; gap: 9px; min-width: 0; min-height: 36px; font-size: 13.5px; color: var(--soft); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .25s; }
-.bar a:hover { color: var(--ink); }
-.bar svg { width: 15px; height: 15px; transition: transform .3s; }
-.bar a:hover svg { transform: translateX(3px); }
-.bar-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 10px var(--brand); animation: pulse 2.2s ease-in-out infinite; }
 .tn { position: relative; pointer-events: auto; max-width: var(--wrap); height: 72px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 0 var(--pad); }
 .tn-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none; }
 .tn-mark { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(140deg, #8a90f5, #5b63e6); color: var(--on-orange); font-size: 13px; font-weight: 800; letter-spacing: -.03em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 18px -6px var(--brand-glow); }
@@ -625,7 +619,7 @@ main { max-width: var(--wrap); margin: 0 auto; border-left: 1px solid var(--line
 
 /* ------------------------------------------------------------------ tablet */
 @media (max-width: 1023px) {
-  :root { --top-h: 100px; }
+  :root { --top-h: 64px; }
   .tn { height: 64px; }
   .tn-links, .tn-cta { display: none; }
   .tn-menu { display: grid; }
@@ -656,9 +650,7 @@ main { max-width: var(--wrap); margin: 0 auto; border-left: 1px solid var(--line
 
 /* ------------------------------------------------------------------ celular */
 @media (max-width: 767px) {
-  :root { --gutter: 10px; --top-h: 98px; }
-  .bar { height: 40px; }
-  .bar a { min-height: 40px; font-size: 13px; }
+  :root { --gutter: 10px; --top-h: 58px; }
   .tn { height: 58px; }
   .sec { padding-block: 64px; }
   .h-hero { letter-spacing: -.04em; }
